@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>INK &amp; GRID — Tactile Nonogram</title>
+  <link rel="stylesheet" href="./style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">■</span>
+        <div>
+          <h1 class="brand-title">INK &amp; GRID</h1>
+          <p class="brand-sub" id="edition-label">Daily Print Edition</p>
+        </div>
+      </div>
+
+      <div class="masthead-actions">
+        <div class="streak-pill" id="solved-count-pill" title="Puzzles solved on this device">
+          <span class="pill-dot"></span>
+          <span id="solved-count-text">0 / 22 solved</span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-catalog">Puzzles</button>
+        <button type="button" class="btn btn-ghost" id="btn-help" aria-label="How to play">?</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="board-stage" aria-label="Nonogram puzzle board">
+        <div class="puzzle-meta-bar">
+          <div class="puzzle-title-group">
+            <span class="badge" id="puzzle-badge">10×10 · Daily</span>
+            <h2 class="puzzle-name" id="puzzle-name">Loading…</h2>
+          </div>
+          <div class="meta-stats">
+            <span class="stat-chip" id="timer-display" aria-label="Elapsed time">00:00</span>
+            <span class="stat-chip" id="progress-display">0%</span>
+          </div>
+        </div>
+
+        <div class="board-frame" id="board-frame">
+          <div class="nonogram-matrix" id="nonogram-matrix" role="grid" aria-label="Nonogram grid">
+            <div class="matrix-corner" aria-hidden="true">
+              <span class="corner-size" id="corner-size">10×10</span>
+            </div>
+            <div class="col-clues" id="col-clues" aria-hidden="true"></div>
+            <div class="row-clues" id="row-clues" aria-hidden="true"></div>
+            <div class="grid-cells" id="grid-cells"></div>
+          </div>
+        </div>
+
+        <div class="mobile-hint-strip" id="hint-banner" hidden>
+          <div class="hint-copy">
+            <strong class="hint-tag" id="hint-tag">Logic Hint</strong>
+            <span id="hint-text"></span>
+          </div>
+          <div class="hint-actions">
+            <button type="button" class="btn btn-accent btn-sm" id="btn-apply-hint" hidden>Apply</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-dismiss-hint" aria-label="Dismiss hint">×</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-rail" aria-label="Game controls">
+        <div class="panel">
+          <div class="panel-label">Drawing Mode</div>
+          <div class="tool-segmented" role="group" aria-label="Cell marking tool">
+            <button type="button" class="tool-btn is-active" id="tool-fill" data-tool="fill">
+              <span class="swatch swatch-fill" aria-hidden="true"></span>
+              <span>Fill</span>
+              <kbd>F</kbd>
+            </button>
+            <button type="button" class="tool-btn" id="tool-empty" data-tool="empty">
+              <span class="swatch swatch-empty" aria-hidden="true">×</span>
+              <span>Cross</span>
+              <kbd>X</kbd>
+            </button>
+          </div>
+          <p class="panel-note">Drag to paint. Right-click always toggles Cross. Arrows + Space for keyboard.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">Actions &amp; Logic Assist</div>
+          <div class="action-grid">
+            <button type="button" class="btn" id="btn-undo" title="Undo (Z)">Undo</button>
+            <button type="button" class="btn" id="btn-reset" title="Clear board">Reset</button>
+            <button type="button" class="btn btn-accent" id="btn-hint" title="Explain next logical step (H)">Hint</button>
+            <button type="button" class="btn" id="btn-check" title="Check for contradictions">Check</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-full" id="btn-solve">Reveal Valid Solution</button>
+          <p class="solver-status" id="solver-status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel completion-card" id="completion-card" hidden>
+          <div class="completion-header">
+            <div>
+              <span class="badge badge-done" id="completion-badge">Solved</span>
+              <h3 class="completion-title" id="completion-title">Pattern Revealed</h3>
+            </div>
+            <canvas id="reveal-canvas" width="60" height="60" aria-label="Completed pixel art"></canvas>
+          </div>
+          <p class="completion-summary" id="completion-summary"></p>
+          <div class="completion-actions">
+            <button type="button" class="btn btn-accent" id="btn-next-puzzle">Next Puzzle</button>
+            <button type="button" class="btn" id="btn-share">Copy Result</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Puzzle Catalog Modal -->
+  <div class="modal-backdrop" id="catalog-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="catalog-heading">
+      <div class="modal-head">
+        <div>
+          <h2 id="catalog-heading">Puzzle Editions</h2>
+          <p class="modal-sub">22 curated puzzles across 5×5 Starter, 10×10 Daily, and 15×15 Master.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-close-catalog" aria-label="Close">×</button>
+      </div>
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" data-filter="all">All</button>
+        <button type="button" class="tab-btn" data-filter="starter">5×5 Starter</button>
+        <button type="button" class="tab-btn" data-filter="daily">10×10 Daily</button>
+        <button type="button" class="tab-btn" data-filter="master">15×15 Master</button>
+      </div>
+      <div class="catalog-list" id="catalog-list"></div>
+    </div>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div class="modal-backdrop" id="help-modal" hidden>
+    <div class="modal-sheet modal-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="help-heading">
+      <div class="modal-head">
+        <h2 id="help-heading">How to Play</h2>
+        <button type="button" class="btn btn-ghost" id="btn-close-help" aria-label="Close">×</button>
+      </div>
+      <div class="help-body">
+        <p><strong>Goal:</strong> Shade cells to reveal the hidden pixel illustration.</p>
+        <ul>
+          <li>Numbers on each row and column tell you the lengths of consecutive filled blocks in that line, in order.</li>
+          <li>At least one empty cell must separate two blocks in the same line.</li>
+          <li>Use <strong>Cross (×)</strong> (or right-click) to mark cells you know are empty.</li>
+          <li><strong>Hint</strong> runs our deterministic block-overlap solver in a Web Worker to explain a valid next deduction or flag contradictions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=2"></script>
+</body>
+</html>
