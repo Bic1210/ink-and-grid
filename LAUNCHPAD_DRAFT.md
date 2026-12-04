@@ -29,6 +29,9 @@ Nonograms turn numeric row/column clues into pixel illustrations, but players of
 - `node verify.mjs`: **22/22 puzzles** solved and verified against `validateSolutionText` (`21/22` unique solutions; `master-bicycle` has 2 valid solutions).
 - Live browser verification at `1280×800` (desktop) and `390×844` (mobile): **0 console errors**, **0 failed requests**, **0 horizontal overflow**, verified Hint + Apply + Reveal Solution + Catalog switching.
 
+## Live Demo & Source Links
+- **Live Playable Demo**: https://bic1210.github.io/nonogram-makefun-submission/
+- **Source Code**: https://github.com/Bic1210/nonogram-makefun-submission/tree/ink-and-grid
+
 ## Pre-Submission Checklist (User Action Required before Dec 5, 06:00 UTC+8)
-1. Enable **GitHub Pages** on `Bic1210/nonogram-makefun-submission` (branch `pixel-logic-hackathons`, folder `/dist` or root depending on push layout — see below) so judges have a public live URL.
-2. Log in to **Devpost** (`https://launchpad-hacks.devpost.com/`), confirm **student eligibility**, paste the text above, attach screenshots + demo URL + GitHub repo URL, and click **Submit**.
+1. Log in to **Devpost** (`https://launchpad-hacks.devpost.com/`), confirm **student eligibility**, paste the text above, attach screenshots + the live demo URL + GitHub repo URL, and click **Submit**.
