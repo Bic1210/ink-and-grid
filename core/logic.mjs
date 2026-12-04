@@ -237,3 +237,134 @@ function describeLineDeduction(axisName, oneBasedIndex, clue, cells) {
   if (emptyCount > 0) parts.push(`${emptyCount} empty`);
   return `${axisName} ${oneBasedIndex} (clue ${clueText}) forces ${parts.join(' and ')} by block overlap.`;
 }
+
+/**
+ * Computes Possibility Vision for a single row or column:
+ * - Exact forced cells via BlockLineSolver
+ * - Bounded valid arrangement count (up to maxCountCap) + representative sample lines
+ */
+export function computePossibilityVision(lineValues, len, rawClue, maxCountCap = 256, maxSamples = 5) {
+  const clue = normalizeClue(rawClue);
+  const solver = new BlockLineSolver(len, Math.max(1, clue.length));
+  const line = Int8Array.from(lineValues);
+  const out = new Int8Array(len);
+  const feasible = solver.solve(line, len, clue, out);
+
+  if (!feasible) {
+    return {
+      feasible: false,
+      clue,
+      totalCount: 0,
+      capped: false,
+      samples: [],
+      forced: Array.from(line),
+    };
+  }
+
+  const samples = [];
+  let totalCount = 0;
+  let capped = false;
+  const cur = new Int8Array(len).fill(EMPTY);
+
+  // Compute remaining min lengths for pruning
+  const k = clue.length;
+  const minSuffix = new Int32Array(k + 1);
+  for (let i = k - 1; i >= 0; i--) {
+    minSuffix[i] = clue[i] + (i < k - 1 ? 1 + minSuffix[i + 1] : 0);
+  }
+
+  function backtrack(blockIdx, pos) {
+    if (totalCount >= maxCountCap) {
+      capped = true;
+      return;
+    }
+    if (blockIdx === k) {
+      for (let i = pos; i < len; i++) {
+        if (line[i] === FILLED) return;
+      }
+      totalCount++;
+      if (samples.length < maxSamples) {
+        samples.push(Array.from(cur));
+      }
+      return;
+    }
+
+    const bLen = clue[blockIdx];
+    const maxStart = len - minSuffix[blockIdx];
+    for (let start = pos; start <= maxStart; start++) {
+      // Ensure gap before start has no FILLED
+      let ok = true;
+      for (let g = pos; g < start; g++) {
+        if (line[g] === FILLED) { ok = false; break; }
+      }
+      if (!ok) break; // Earlier FILLED cannot be skipped
+
+      // Ensure block [start, start + bLen) has no EMPTY
+      for (let j = start; j < start + bLen; j++) {
+        if (line[j] === EMPTY) { ok = false; break; }
+      }
+      if (!ok) continue;
+
+      // Ensure separator after block is not FILLED
+      const after = start + bLen;
+      if (after < len && line[after] === FILLED) continue;
+
+      for (let j = start; j < after; j++) cur[j] = FILLED;
+      backtrack(blockIdx + 1, Math.min(len, after + 1));
+      for (let j = start; j < after; j++) cur[j] = EMPTY;
+
+      if (capped) return;
+    }
+  }
+
+  backtrack(0, 0);
+
+  return {
+    feasible: true,
+    clue,
+    totalCount,
+    capped,
+    samples,
+    forced: Array.from(out),
+  };
+}
+
+/**
+ * 3-Level Eureka Light Hint Builder:
+ *  - Level 1 (discover): Which row/column to inspect
+ *  - Level 2 (understand): Mathematical reason without revealing cells
+ *  - Level 3 (reveal): Exact forced cells to highlight / apply
+ */
+export function buildThreeLevelHint(puzzle, grid, solverFn = null) {
+  const hint = findLogicalHint(puzzle, grid, solverFn);
+  if (!hint || hint.status === 'none') {
+    return { status: 'none', discover: 'No remaining deductions.', understand: '', cells: [] };
+  }
+  if (hint.status === 'contradiction') {
+    return {
+      status: 'contradiction',
+      discover: hint.reason,
+      understand: hint.reason,
+      cells: [],
+    };
+  }
+  const axis = hint.kind === 'row' ? `Row ${hint.index + 1}` : hint.kind === 'col' ? `Column ${hint.index + 1}` : `Row ${hint.index + 1}`;
+  const clueStr = hint.clue ? (hint.clue.length === 1 && hint.clue[0] === 0 ? '0' : hint.clue.join(' ')) : '';
+  const discover = hint.status === 'deduction'
+    ? `Look closely at ${axis}.`
+    : `Single-line overlap is exhausted; examine Row ${hint.cells[0].r + 1}, Column ${hint.cells[0].c + 1}.`;
+  const understand = hint.status === 'deduction'
+    ? `${axis} has clue [${clueStr}]. Across all valid placements under your current marks, ${hint.cells.length} cell${hint.cells.length === 1 ? '' : 's'} must overlap.`
+    : hint.reason;
+
+  return {
+    status: hint.status,
+    kind: hint.kind,
+    index: hint.index,
+    clue: hint.clue,
+    cells: hint.cells,
+    discover,
+    understand,
+    reveal: hint.reason,
+  };
+}
