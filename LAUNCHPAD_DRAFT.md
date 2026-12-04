@@ -8,7 +8,7 @@
 
 ## Live Demo & Source Links
 - **Live Playable Demo**: https://ink-and-grid.vercel.app/
-- **Source Code (V3)**: https://github.com/Bic1210/nonogram-makefun-submission/tree/ink-and-grid-v3
+- **Source Code (V3)**: https://github.com/Bic1210/ink-and-grid/tree/ink-and-grid-v3
 
 ## What It Does
 - **Logic Lens (Beginner + Advanced DFA & Forward-Backward DP)**: Click any clue to see exact DP-computed arrangement counts, representative valid paths, and an interactive Minimal Finite Automaton (`0* 1^{c0} 0+ ... 0*`) where Forward (`F`) and Backward (`B`) reachable states intersect (`F ∩ B`) to prove every forced cell.
@@ -19,7 +19,7 @@
 - **The Architecture Gallery & Architect's Studio**: Collect every solved puzzle as an extruded 3D structure, or upload/draw images (`5×5`–`25×25`), run Worker uniqueness verification + 1-pixel repair, and share via URL hash or JSON.
 
 ## Pre-existing Work & AI Disclosure
-- **Pre-existing work**: The core solver engines in `dist/solver/` (`solver-phase1.mjs`, `block-line-solver.mjs`, `dfa-line-solver.mjs`, `validator.mjs`) were previously written by us for a Nonogram solver competition (`Bic1210/nonogram-makefun-submission`, MIT License).
+- **Pre-existing work**: The core solver engines in `dist/solver/` (`solver-phase1.mjs`, `block-line-solver.mjs`, `dfa-line-solver.mjs`, `validator.mjs`) were previously written by us for a Nonogram solver competition (MIT License).
 - **Hackathon work (Dec 4–5, 2026)**: The Monument Valley–inspired UI/UX, Logic Lens (DFA SVG + DP counting + F∩B stepper), 60-Second Judge Journey, 3-chapter Mystery Room, 2D-to-3D Isometric Engine, QR encoder, Reasoning Replay, Architectural Postcard PNG generator, Architecture Gallery, and Architect's Studio were designed and built during LaunchPad Hacks with AI coding assistance.
 
 ## 60-Second Demo Script

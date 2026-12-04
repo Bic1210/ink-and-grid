@@ -1,7 +1,7 @@
 import { computeCluesFromGrid } from './puzzles.mjs';
 import { buildAssistedQrPuzzle } from './qr.mjs';
 
-export const ARCHIVE_PUBLIC_URL = 'https://bic1210.github.io/nonogram-makefun-submission/a.html';
+export const ARCHIVE_PUBLIC_URL = 'https://ink-and-grid.vercel.app/a.html';
 
 const RAW_CH1 = {
   id: 'story-ch1-gate',

@@ -30,5 +30,5 @@
 4. Upload app (`npx devvit upload`), verify app listing at `https://developers.reddit.com/apps/ink-and-grid-nonogram`, and submit on Devpost (`https://redditgameofday2026.devpost.com/`) before **Dec 9, 10:00 UTC+8**.
 
 ## Pre-existing Work & Attribution
-- Solver modules in `dist/solver/` were developed prior to the hackathon for `Bic1210/nonogram-makefun-submission` (MIT license).
+- Solver modules in `dist/solver/` were developed prior to the hackathon and are distributed under the MIT License.
 - The `INK & GRID` UI, 22-puzzle catalog, explainable hint engine, and `reddit-devvit/` Devvit Web adapter + Redis daily leaderboard backend were built on Dec 4, 2026 with AI assistance.

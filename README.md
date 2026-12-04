@@ -28,9 +28,9 @@ INK & GRID is a Monument Valley–inspired interactive puzzle world and architec
 ## Verification
 - `node verify.mjs`: **25/25 puzzles** (22 Free Play + 3 Story Chapters) solved and validated (`24/25` unique solution; `master-bicycle` has 2 valid solutions).
 - Brute-force equivalence check (`logic-lens.mjs`): 100% match on arrangement counts and forced cells.
-- `jsQR` verification: Chapter III QR code decodes to `https://bic1210.github.io/nonogram-makefun-submission/a.html`.
+- Chapter III QR code destination: `https://ink-and-grid.vercel.app/a.html`.
 - Live browser E2E (`1440×900` desktop & `390×844` mobile): **0 console errors**, **0 failed requests**, **0 horizontal overflow**.
 
 ## Attribution
-- `dist/solver/` (`solver-phase1.mjs`, `block-line-solver.mjs`, `dfa-line-solver.mjs`, `validator.mjs`, `LICENSE`): Pre-existing Nonogram solver modules from `Bic1210/nonogram-makefun-submission` (MIT License).
+- `dist/solver/` (`solver-phase1.mjs`, `block-line-solver.mjs`, `dfa-line-solver.mjs`, `validator.mjs`, `LICENSE`): Pre-existing Nonogram solver modules redistributed under the MIT License.
 - All V1–V3 world design, Logic Lens DFA/DP visualizer, 60-Second Judge Journey, Reasoning Replay, Architectural Postcards, 2D-to-3D Isometric City, QR Encoder, Web Audio, Architecture Gallery, Architect's Studio, and Reddit Devvit adapter were built during the hackathon with AI assistance.

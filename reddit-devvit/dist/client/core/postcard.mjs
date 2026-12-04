@@ -14,7 +14,7 @@ export function renderArchitecturalPostcard(canvas, meta) {
     hintsUsed = 0,
     puzzle,
     grid,
-    shareUrl = 'https://bic1210.github.io/nonogram-makefun-submission/',
+    shareUrl = 'https://ink-and-grid.vercel.app/',
   } = meta;
 
   const w = 720;

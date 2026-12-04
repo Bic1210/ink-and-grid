@@ -1296,12 +1296,12 @@ function bindEvents() {
     a.click();
   });
   els.btnPostcardCopy.addEventListener('click', async () => {
-    const text = `INK & GRID — ${state.puzzle?.title || 'Puzzle'} (${state.elapsedSec}s, ${state.hintsUsed} hints)\nhttps://bic1210.github.io/nonogram-makefun-submission/`;
+    const text = `INK & GRID — ${state.puzzle?.title || 'Puzzle'} (${state.elapsedSec}s, ${state.hintsUsed} hints)\nhttps://ink-and-grid.vercel.app/`;
     try { await navigator.clipboard.writeText(text); els.btnPostcardCopy.textContent = 'Copied!'; } catch { /* ignore */ }
   });
   els.btnPostcardNative.addEventListener('click', async () => {
     if (navigator.share) {
-      try { await navigator.share({ title: 'INK & GRID', text: 'Every Grid Hides a World.', url: 'https://bic1210.github.io/nonogram-makefun-submission/' }); } catch { /* ignore */ }
+      try { await navigator.share({ title: 'INK & GRID', text: 'Every Grid Hides a World.', url: 'https://ink-and-grid.vercel.app/' }); } catch { /* ignore */ }
     }
   });
 
