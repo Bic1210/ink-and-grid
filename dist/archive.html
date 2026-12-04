@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Hidden Archive — INK &amp; GRID</title>
+  <style>
+    :root {
+      --bg: #f3eff7;
+      --paper: #faf7fc;
+      --ink: #24212b;
+      --muted: #655e72;
+      --violet: #5a4e6e;
+      --rose: #c98a95;
+      --rule: #dcd4e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #f7f3ea 0%, var(--bg) 55%, #e5e8f2 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+    .manuscript {
+      width: min(640px, 100%);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 36px 32px;
+      box-shadow: 0 18px 50px rgba(36, 33, 43, 0.08);
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-family: 'Iowan Old Style', Georgia, serif;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 600;
+      margin: 0 0 18px;
+      line-height: 1.2;
+    }
+    p {
+      line-height: 1.75;
+      color: var(--ink);
+      margin: 0 0 16px;
+      font-size: 1rem;
+    }
+    .cipher-box {
+      margin: 24px 0;
+      padding: 18px 20px;
+      background: #f2edf7;
+      border-left: 3px solid var(--violet);
+    }
+    .cipher-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    input[type="text"] {
+      font-family: ui-monospace, monospace;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      padding: 8px 12px;
+      width: 140px;
+      border: 1px solid var(--violet);
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 1px solid var(--violet);
+      background: var(--violet);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--violet);
+    }
+    .secret-seal {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--rose);
+      background: #fdf6f8;
+    }
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <article class="manuscript">
+    <p class="eyebrow">Archive Folio III · The City That Never Was</p>
+    <h1>The Architect’s Final Letter</h1>
+
+    <p>
+      If you are reading these lines, then the matrix held. You did not merely fill squares—you walked through the first gate, watched flat ink rise into quiet stone, and read the skyline from the outside.
+    </p>
+    <p>
+      Every city begins as an arrangement of constraints: what may stand beside what, and what must remain open courtyard. The three beacon towers you measured in Chapter II—standing at elevations <strong>3</strong>, <strong>7</strong>, and <strong>4</strong>—were never decorations. They were the signature of the lost blueprint.
+    </p>
+
+    <div class="cipher-box">
+      <strong>Verify the Skyline Cipher (Optional)</strong>
+      <p class="note" style="margin: 6px 0 0;">Enter the 3-digit elevation code from Chapter II’s 3D city (`374`) to unseal the final architectural note.</p>
+      <div class="cipher-row">
+        <input type="text" id="cipher-input" maxlength="3" placeholder="374" aria-label="3-digit skyline cipher" />
+        <button type="button" class="btn" id="btn-verify">Unseal</button>
+      </div>
+      <div id="cipher-status" class="note" style="margin-top: 10px;"></div>
+      <div id="secret-seal" class="secret-seal" hidden>
+        <strong>Unsealed Blueprint Note:</strong>
+        <p style="margin: 8px 0 0;">
+          “We do not disappear when we finish building. We step inside the geometry we left behind. Thank you for restoring the last door.”
+        </p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="./">Return to INK &amp; GRID</a>
+      <a class="btn btn-ghost" href="./?mode=free">Open Free Play Archive</a>
+    </div>
+  </article>
+
+  <script>
+    const input = document.getElementById('cipher-input');
+    const btn = document.getElementById('btn-verify');
+    const statusEl = document.getElementById('cipher-status');
+    const sealEl = document.getElementById('secret-seal');
+
+    function check() {
+      const val = (input.value || '').trim();
+      if (val === '374') {
+        sealEl.hidden = false;
+        statusEl.textContent = 'Cipher accepted. Chapter III archive unsealed.';
+      } else {
+        sealEl.hidden = true;
+        statusEl.textContent = 'That elevation code does not match the three beacon towers in Chapter II.';
+      }
+    }
+
+    btn.addEventListener('click', check);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>INK &amp; GRID — Every Grid Hides a World</title>
+  <link rel="stylesheet" href="./style.css?v=5" />
+</head>
+<body data-theme="ch1" data-scene="menu">
+  <!-- SCENE 1: TITLE SANCTUARY (MAIN MENU) -->
+  <section class="scene scene-menu is-active" id="scene-menu" aria-label="Main Menu">
+    <canvas id="menu-canvas" class="full-canvas" aria-hidden="true"></canvas>
+    <div class="menu-overlay">
+      <div class="menu-header">
+        <p class="menu-eyebrow">The City That Never Was</p>
+        <h1 class="menu-title">INK &amp; GRID</h1>
+        <p class="menu-tagline">Every Grid Hides a World.</p>
+        <p class="menu-sub">Solve in 2D. Discover in 3D. Uncover the Truth.</p>
+      </div>
+
+      <nav class="menu-actions" aria-label="Primary game entry">
+        <button type="button" class="arch-btn arch-btn-primary" id="btn-begin-journey">Begin Journey</button>
+        <button type="button" class="arch-btn" id="btn-continue-journey" hidden>Continue Journey</button>
+        <div class="menu-secondary-row">
+          <button type="button" class="arch-link" id="btn-open-freeplay">Free Play (22 Grids)</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" class="arch-link" id="btn-open-preview">Experience Preview</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" class="arch-link" id="btn-menu-sound">Sound: On</button>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- SCENE 2: GAME WORLD (MYSTERY ROOM & FREE PLAY) -->
+  <section class="scene scene-play" id="scene-play" aria-label="Puzzle World" hidden>
+    <!-- Dynamic Island-Inspired Morphing Architectural Capsule -->
+    <header class="capsule-dock">
+      <div class="arch-capsule" id="arch-capsule" data-mode="idle">
+        <div class="capsule-bar">
+          <button type="button" class="capsule-icon-btn" id="btn-to-menu" title="Return to Sanctuary">Sanctuary</button>
+
+          <div class="capsule-center" id="capsule-title-wrap">
+            <span class="capsule-chapter" id="capsule-chapter">Chapter I</span>
+            <span class="capsule-name" id="capsule-name">The First Gate</span>
+          </div>
+
+          <div class="capsule-right">
+            <div class="island-nav" id="island-nav" aria-label="Story chapters">
+              <button type="button" class="island-dot is-active" data-ch="1" title="Chapter I: The Awakening">I</button>
+              <button type="button" class="island-dot" data-ch="2" title="Chapter II: The Lost City">II</button>
+              <button type="button" class="island-dot" data-ch="3" title="Chapter III: The Hidden Archive">III</button>
+            </div>
+            <button type="button" class="capsule-icon-btn" id="btn-play-catalog" hidden>All Grids</button>
+            <button type="button" class="capsule-icon-btn" id="btn-play-sound" aria-label="Toggle sound">Sound</button>
+            <button type="button" class="capsule-icon-btn" id="btn-play-help" aria-label="Guide">?</button>
+          </div>
+        </div>
+
+        <!-- Expandable Morph Body: Eureka Light / Possibility Vision / Discovery -->
+        <div class="capsule-expand" id="capsule-expand" hidden>
+          <!-- Eureka 3-Level Hint View -->
+          <div class="expand-eureka" id="expand-eureka" hidden>
+            <div class="expand-head">
+              <span class="expand-label" id="eureka-stage-label">Eureka Light · Level 1</span>
+              <button type="button" class="capsule-close" id="btn-close-expand" aria-label="Close">×</button>
+            </div>
+            <p class="expand-copy" id="eureka-copy"></p>
+            <div class="expand-actions">
+              <button type="button" class="arch-btn arch-btn-sm" id="btn-eureka-next">Deeper Insight</button>
+              <button type="button" class="arch-btn arch-btn-sm arch-btn-primary" id="btn-eureka-apply" hidden>Apply Cells</button>
+            </div>
+          </div>
+
+          <!-- Possibility Vision View -->
+          <div class="expand-vision" id="expand-vision" hidden>
+            <div class="expand-head">
+              <span class="expand-label" id="vision-title">Possibility Vision</span>
+              <button type="button" class="capsule-close" id="btn-close-vision" aria-label="Close">×</button>
+            </div>
+            <p class="expand-copy" id="vision-summary"></p>
+            <div class="vision-strips" id="vision-strips"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2D ARCHITECTURAL BOARD STAGE -->
+    <main class="world-stage" id="board-stage">
+      <div class="stage-whisper" id="stage-whisper"></div>
+
+      <div class="board-sanctuary" id="board-sanctuary">
+        <div class="nonogram-matrix" id="nonogram-matrix" role="grid" aria-label="Nonogram grid">
+          <div class="matrix-corner">
+            <span class="corner-meta" id="corner-meta">5×5</span>
+          </div>
+          <div class="col-clues" id="col-clues"></div>
+          <div class="row-clues" id="row-clues"></div>
+          <div class="grid-cells" id="grid-cells"></div>
+        </div>
+      </div>
+
+      <!-- Quiet Floating Edge Controls -->
+      <div class="edge-controls" id="edge-controls">
+        <div class="tool-pill" role="group" aria-label="Drawing mode">
+          <button type="button" class="tool-seg is-active" id="tool-fill" data-tool="fill">Fill</button>
+          <button type="button" class="tool-seg" id="tool-empty" data-tool="empty">Cross ×</button>
+        </div>
+
+        <button type="button" class="eureka-beacon" id="btn-eureka" title="Eureka Light — 3-step logical guidance (H)">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <polygon points="12,2 21,12 12,22 3,12" fill="currentColor" />
+          </svg>
+          <span>Eureka</span>
+        </button>
+
+        <div class="utility-pill">
+          <button type="button" class="util-btn" id="btn-undo" title="Undo (Z)">Undo</button>
+          <button type="button" class="util-btn" id="btn-reset" title="Reset board">Reset</button>
+          <button type="button" class="util-btn" id="btn-check" title="Check for contradictions">Check</button>
+          <button type="button" class="util-btn" id="btn-solve" title="Solve with Phase-1 solver">Solve</button>
+        </div>
+      </div>
+
+      <!-- Chapter I / Free Play Completion Awakening Banner -->
+      <div class="awakening-bar" id="awakening-bar" hidden>
+        <p class="awakening-quote" id="awakening-quote"></p>
+        <div class="awakening-actions">
+          <button type="button" class="arch-btn arch-btn-primary" id="btn-awakening-next">Continue</button>
+          <button type="button" class="arch-btn" id="btn-awakening-replay" hidden>Next Grid</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3D ISOMETRIC CITY STAGE (CHAPTER II & PREVIEW) -->
+    <section class="city-stage" id="city-stage" hidden aria-label="3D Architectural City">
+      <canvas id="city-canvas" class="full-canvas"></canvas>
+      <div class="city-hud-top">
+        <p class="city-instruction" id="city-instruction">Drag to rotate the city. Inspect the 3 glowing beacon towers to uncover the Skyline Cipher.</p>
+        <div class="cipher-slots" id="cipher-slots" aria-label="Discovered skyline cipher">
+          <span class="cipher-slot" id="slot-1">·</span>
+          <span class="cipher-slot" id="slot-2">·</span>
+          <span class="cipher-slot" id="slot-3">·</span>
+        </div>
+      </div>
+      <div class="city-hud-bottom">
+        <button type="button" class="arch-btn arch-btn-sm" id="btn-city-zoom-in">Zoom +</button>
+        <button type="button" class="arch-btn arch-btn-sm" id="btn-city-zoom-out">Zoom −</button>
+        <button type="button" class="arch-btn arch-btn-sm" id="btn-city-reset">Reset View</button>
+        <button type="button" class="arch-btn arch-btn-sm" id="btn-city-back">2D Grid</button>
+        <button type="button" class="arch-btn arch-btn-sm arch-btn-primary" id="btn-city-continue" hidden>Enter Chapter III →</button>
+      </div>
+    </section>
+
+    <!-- QR ARCHIVE REVEAL STAGE (CHAPTER III & PREVIEW) -->
+    <section class="qr-stage" id="qr-stage" hidden aria-label="QR Code Archive Reveal">
+      <div class="qr-monument">
+        <p class="qr-eyebrow">Chapter III · Coordinate Decoded</p>
+        <h2 class="qr-title">The Hidden Archive</h2>
+        <div class="qr-frame">
+          <canvas id="qr-canvas" width="246" height="246" aria-label="Scannable QR code to The Hidden Archive"></canvas>
+        </div>
+        <p class="qr-caption">Scan with any camera, or open the decoded archive directly. Remember your Chapter II cipher (<strong>374</strong>).</p>
+        <div class="qr-actions">
+          <a class="arch-btn arch-btn-primary" id="btn-open-archive" href="./archive.html">Open Decoded Archive →</a>
+          <button type="button" class="arch-btn" id="btn-qr-back">Return to Grid</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- FREE PLAY CATALOG OVERLAY -->
+  <div class="modal-backdrop" id="catalog-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="catalog-heading">
+      <div class="modal-head">
+        <div>
+          <h2 id="catalog-heading">Free Play Archive</h2>
+          <p class="modal-sub">22 curated puzzles across 5×5 Starter, 10×10 Daily, and 15×15 Master. Click any row/col clue in-game for Possibility Vision.</p>
+        </div>
+        <button type="button" class="capsule-close" id="btn-close-catalog" aria-label="Close">×</button>
+      </div>
+      <div class="filter-tabs">
+        <button type="button" class="tab-btn is-active" data-filter="all">All (22)</button>
+        <button type="button" class="tab-btn" data-filter="starter">5×5 Starter</button>
+        <button type="button" class="tab-btn" data-filter="daily">10×10 Daily</button>
+        <button type="button" class="tab-btn" data-filter="master">15×15 Master</button>
+      </div>
+      <div class="catalog-list" id="catalog-list"></div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE PREVIEW OVERLAY (FOR JUDGES) -->
+  <div class="modal-backdrop" id="preview-modal" hidden>
+    <div class="modal-sheet modal-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="preview-heading">
+      <div class="modal-head">
+        <div>
+          <h2 id="preview-heading">Experience Preview (Judge Mode)</h2>
+          <p class="modal-sub">Preview mode lets you jump straight to core mechanics. Formal Mystery Room progress is tracked separately.</p>
+        </div>
+        <button type="button" class="capsule-close" id="btn-close-preview" aria-label="Close">×</button>
+      </div>
+      <div class="preview-list">
+        <button type="button" class="preview-item" id="prev-eureka">
+          <strong>1. Eureka Light &amp; Possibility Vision</strong>
+          <span>Opens Chapter II (10×10) with 3-step logical hints and interactive line-arrangement vision.</span>
+        </button>
+        <button type="button" class="preview-item" id="prev-3d">
+          <strong>2. 2D-to-3D Architectural City</strong>
+          <span>Plays the Freeze → Tilt → Extrude → Fly Over transformation on Chapter II’s solved citadel.</span>
+        </button>
+        <button type="button" class="preview-item" id="prev-qr">
+          <strong>3. Assisted QR Code &amp; Secret Archive</strong>
+          <span>Demonstrates the real scannable 33×33 QR Code reveal linking to The Architect’s Final Letter.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE OVERLAY -->
+  <div class="modal-backdrop" id="help-modal" hidden>
+    <div class="modal-sheet modal-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="help-heading">
+      <div class="modal-head">
+        <h2 id="help-heading">How the Grid Speaks</h2>
+        <button type="button" class="capsule-close" id="btn-close-help" aria-label="Close">×</button>
+      </div>
+      <div class="help-body">
+        <p>Numbers beside each row and column tell you the lengths of consecutive stone blocks in order, separated by at least one empty space.</p>
+        <ul>
+          <li><strong>Drag</strong> to paint or erase cells smoothly; right-click always marks Cross (×).</li>
+          <li><strong>Click any row or column clue</strong> to open <em>Possibility Vision</em> and see valid placements overlap.</li>
+          <li><strong>Eureka Light</strong> offers 3 levels of logical guidance without spoiling immediately.</li>
+          <li><strong>Keyboard:</strong> Arrows move, Space/Enter marks, F/X switches tool, Z undoes, H opens Eureka.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=5"></script>
+</body>
+</html>

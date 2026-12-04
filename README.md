@@ -1,43 +1,36 @@
-# INK & GRID — Tactile Nonogram Studio
+# INK & GRID — Every Grid Hides a World
 
-**INK & GRID** is an editorial-print Nonogram puzzle game backed by a deterministic constraint solver and an explainable line-logic hint engine, built with zero external runtime dependencies.
+**Solve in 2D. Discover in 3D. Uncover the Truth.**
 
-## Features
+INK & GRID is a Monument Valley–inspired, puzzle-powered architectural escape room built on top of our deterministic Nonogram constraint solver, with zero external runtime dependencies.
 
-- **22 Curated Puzzles** across three editions:
-  - **5×5 Starter** (6 puzzles)
-  - **10×10 Daily & Archive** (12 puzzles, deterministic UTC daily rotation)
-  - **15×15 Master** (4 puzzles)
-- **Explainable Logic Hints & Contradiction Check**: Powered by our `BlockLineSolver` running inside a Web Worker. Highlights the exact row/column and explains *why* cells are forced (or flags conflicting marks) with one-click Apply.
-- **Full Solver Reveal**: Runs the Phase-1 constraint solver (`BlockLineSolver` + propagation + probing + DFS) in a Web Worker without blocking the UI.
-- **Tactile Print UI & Controls**:
-  - Drag-to-paint & drag-to-erase (`PointerEvents` + `touch-action: none`)
-  - Right-click to toggle Cross (`×`)
-  - Full keyboard navigation (Arrow keys, `Space`/`Enter`, `F`/`X`, `Z`, `H`)
-  - Automatic completed-line dimming, crosshair row/column highlight, 5×5 major grid dividers, and local progress/best-time persistence (`localStorage`).
+## Two Game Modes
+1. **Mystery Room — *The City That Never Was*** (3 Chapters):
+   - **Chapter I — The Awakening (`5×5`)**: Introduces pure Nonogram logic and unlocks the First Gate.
+   - **Chapter II — The Lost City (`10×10`)**: Triggers a continuous **2D-to-3D Orthographic Isometric Transformation** (*Freeze → Tilt → Extrude → Fly Over*). Rotate and zoom the city to inspect three glowing beacon towers and uncover the **Skyline Cipher (`374`)**.
+   - **Chapter III — The Hidden Archive (`33×33` Assisted QR Code)**: A real Version 4 QR Code Nonogram with pre-revealed function patterns and 36 uniquely solvable playable cells. Solving it reveals a scannable high-contrast QR Code (4-module quiet zone) linking to **The Architect's Final Letter** ([archive.html](dist/archive.html)).
+2. **Free Play (22 Curated Grids)**:
+   - `5×5 Starter` (6 puzzles), `10×10 Daily & Archive` (12 puzzles rotating by UTC date), and `15×15 Master` (4 puzzles).
+
+## Signature Features
+- **Dynamic Island–Inspired Morphing Capsule**: Houses chapter islands, **Eureka Light** (3-level hint progression: *Discover → Understand → Reveal*), and **Possibility Vision** (click any row or column clue to inspect valid arrangement counts and forced overlap).
+- **Zero-Dependency 2D/3D Engine**: Custom Canvas 2D orthographic isometric renderer with top/light/shadow faces and interactive camera rotation/zoom (works without WebGL).
+- **Original Web Audio Synthesizer**: Quiet tactile stone/chisel/chord feedback unlocked on user gesture, with mute toggle.
+- **Experience Preview (Judge Mode)**: Fast-track from the Title Sanctuary directly to Eureka Light + Possibility Vision, 2D-to-3D City Exploration, or QR Archive Reveal.
 
 ## Run Locally
-
-Start any static HTTP server (required for ES Modules and Web Workers):
-
 ```powershell
-python -m http.server 8787 -d dist
+python -m http.server 8788 -d dist
 ```
+Open `http://localhost:8788/`.
 
-Then open `http://localhost:8787/`.
-
-## Verification
-
-Run the automated catalog, solver, uniqueness, and hint verification script:
-
+## Automated Verification
 ```powershell
 node verify.mjs
 ```
+- **25/25 puzzles** (22 Free Play + 3 Story Chapters) solved and validated via `validateSolutionText` (`24/25` unique solution; `master-bicycle` has 2 valid solutions).
+- Chapter III QR code verified with `jsQR` to decode to `https://bic1210.github.io/nonogram-makefun-submission/a.html`.
 
-Verified on December 4, 2026: **22/22 puzzles** solved and passed `validateSolutionText` (`21/22` unique solution, `master-bicycle` has 2 valid solutions), and every puzzle produces an immediate logical first-step hint.
-
-## Attribution & Work History
-
-- The solver modules in `dist/solver/` (`solver-phase1.mjs`, `block-line-solver.mjs`, `dfa-line-solver.mjs`, `validator.mjs`, `LICENSE`) are reused from our existing Nonogram solver project (`Bic1210/nonogram-makefun-submission`, MIT license).
-- The `INK & GRID` web interface, 22-puzzle catalog (`dist/core/puzzles.mjs`), explainable hint & completion engine (`dist/core/logic.mjs`), and dual-mode Web Worker (`dist/worker.js`) were built on December 4, 2026 with AI assistance.
-- Online multiplayer and global server leaderboards are not included in this standalone static build (all progress is stored locally in the browser).
+## Attribution
+- `dist/solver/` (`solver-phase1.mjs`, `block-line-solver.mjs`, `dfa-line-solver.mjs`, `validator.mjs`, `LICENSE`): Reused from our pre-existing Nonogram solver project (`Bic1210/nonogram-makefun-submission`, MIT License).
+- All `INK & GRID` world design, 2D-to-3D isometric city engine (`dist/core/iso-city.mjs`), QR encoder (`dist/core/qr.mjs`), Web Audio synthesizer (`dist/core/audio.mjs`), Possibility Vision & 3-level Eureka Light (`dist/core/logic.mjs`), Story Chapters (`dist/core/story.mjs`), Archive (`dist/archive.html`), and Reddit Devvit Web adapter (`reddit-devvit/`) were built during the hackathon with AI assistance.

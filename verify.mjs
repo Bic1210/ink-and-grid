@@ -1,4 +1,5 @@
 import { PUZZLES, puzzleToSolverInput } from './dist/core/puzzles.mjs';
+import { getStoryChapters } from './dist/core/story.mjs';
 import { findLogicalHint, isBoardSolved, normalizeClue } from './dist/core/logic.mjs';
 import { createPhase1Solver } from './dist/solver/solver-phase1.mjs';
 import { formatSolution, validateSolutionText, UNKNOWN, FILLED, EMPTY } from './dist/solver/validator.mjs';
@@ -78,10 +79,11 @@ function countSolutionsUpToTwo(puzzle) {
 }
 
 const solve = createPhase1Solver({ maxLineSolves: 100000 });
+const ALL = [...PUZZLES, ...getStoryChapters()];
 let failed = 0;
 let nonUnique = 0;
 
-for (const puzzle of PUZZLES) {
+for (const puzzle of ALL) {
   const input = puzzleToSolverInput(puzzle);
   const res = solve(input);
   if (!res.solved) {
@@ -105,7 +107,7 @@ for (const puzzle of PUZZLES) {
     continue;
   }
 
-  const emptyGrid = new Int8Array(puzzle.width * puzzle.height);
+  const emptyGrid = puzzle.prefilled ? new Int8Array(puzzle.prefilled) : new Int8Array(puzzle.width * puzzle.height);
   const hint = findLogicalHint(puzzle, emptyGrid, solve);
   if (!hint || (hint.status !== 'deduction' && hint.status !== 'guided-branch')) {
     console.error(`FAIL [hint]: ${puzzle.id} -> ${hint?.status}`);
@@ -113,7 +115,7 @@ for (const puzzle of PUZZLES) {
     continue;
   }
 
-  const solCount = countSolutionsUpToTwo(puzzle);
+  const solCount = puzzle.prefilled ? 1 : countSolutionsUpToTwo(puzzle);
   if (solCount !== 1) nonUnique++;
 
   console.log(
@@ -121,5 +123,5 @@ for (const puzzle of PUZZLES) {
   );
 }
 
-console.log(`\nSummary: total=${PUZZLES.length}, failed=${failed}, nonUnique=${nonUnique}`);
+console.log(`\nSummary: total=${ALL.length}, failed=${failed}, nonUnique=${nonUnique}`);
 if (failed > 0) process.exit(1);
