@@ -4,6 +4,8 @@
 
 INK & GRID is a Monument Valley–inspired interactive puzzle world and architectural escape room powered by Finite Automata, Forward-Backward Dynamic Programming, and our deterministic Nonogram constraint solver—with **zero external runtime dependencies**.
 
+**[Play INK & GRID V3](https://ink-and-grid.vercel.app/)**
+
 ## Core Features (V3)
 1. **Logic Lens — Make Mathematics Visible (`dist/core/logic-lens.mjs`)**:
    - Click any row or column clue to inspect exact DP-computed arrangement counts (`compatible / total / excluded`), forced black/empty/uncertain cells, and representative valid paths.
