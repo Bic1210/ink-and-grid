@@ -4,9 +4,9 @@
 
 A Monument Valley–inspired architectural Nonogram & puzzle escape room powered by **Minimal Finite Automata (DFA)**, **Forward-Backward Dynamic Programming**, and our deterministic Nonogram constraint solver—built with **zero external runtime dependencies**.
 
-- **Live Playable Demo**: https://bic1210.github.io/nonogram-makefun-submission/
+- **Live Playable Demo**: https://ink-and-grid.vercel.app/
 - **Judge Fast-Track**: Click **Experience in 60 Seconds** on the Title Sanctuary
-- **Full Game Source (V3)**: [`ink-and-grid-v3` branch](https://github.com/Bic1210/nonogram-makefun-submission/tree/ink-and-grid-v3)
+- **Full Game Source (V3)**: [`ink-and-grid-v3` branch](https://github.com/Bic1210/ink-and-grid/tree/ink-and-grid-v3)
 - **Original Solver Submission**: [`main.ts`](./main.ts) (preserved untouched on `main`)
 
 ---
@@ -63,12 +63,12 @@ node verify.mjs
 ```
 
 - `node verify.mjs`: **25/25 puzzles** solved and validated (`24/25` unique solution; `master-bicycle` has 2 valid solutions).
-- Chapter III QR code verified with `jsQR` to decode to `https://bic1210.github.io/nonogram-makefun-submission/a.html`.
+- Chapter III QR code destination `https://ink-and-grid.vercel.app/a.html`.
 - Live browser E2E tested at `1440×900` (desktop) and `390×844` (mobile) with **0 console errors**, **0 failed requests**, and **0 horizontal overflow**.
 
 ---
 
 ## Attribution & Disclosure
 
-- **Pre-existing Solver Core**: The Nonogram solver modules (`solver-phase1.mjs`, `block-line-solver.mjs`, `dfa-line-solver.mjs`, `validator.mjs`, `LICENSE`) originate from our pre-existing Nonogram competition solver (`Bic1210/nonogram-makefun-submission`, MIT License).
+- **Pre-existing Solver Core**: The Nonogram solver modules (`solver-phase1.mjs`, `block-line-solver.mjs`, `dfa-line-solver.mjs`, `validator.mjs`, `LICENSE`) originate from our pre-existing Nonogram competition solver (MIT License).
 - **Hackathon Work (Dec 4–5, 2026)**: The Monument Valley–inspired UI/UX, Logic Lens DFA/DP visualizer, 60-Second Judge Journey, 3-chapter Mystery Room, 2D-to-3D Isometric Renderer, QR Encoder, Reasoning Replay, Architectural Postcard PNG generator, Architecture Gallery, Architect's Studio, and Reddit Devvit Web adapter were built during LaunchPad Hacks with AI coding assistance.
