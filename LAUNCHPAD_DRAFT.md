@@ -7,7 +7,7 @@
 *INK & GRID* turns Nonogram logic puzzles into a Monument Valley–inspired architectural escape room where finite automata make mathematics visible, solved grids extrude into explorable 3D cities, and players can design, repair, and share their own architectural worlds.
 
 ## Live Demo & Source Links
-- **Live Playable Demo**: https://bic1210.github.io/nonogram-makefun-submission/
+- **Live Playable Demo**: https://ink-and-grid.vercel.app/
 - **Source Code (V3)**: https://github.com/Bic1210/nonogram-makefun-submission/tree/ink-and-grid-v3
 
 ## What It Does
@@ -23,7 +23,7 @@
 - **Hackathon work (Dec 4–5, 2026)**: The Monument Valley–inspired UI/UX, Logic Lens (DFA SVG + DP counting + F∩B stepper), 60-Second Judge Journey, 3-chapter Mystery Room, 2D-to-3D Isometric Engine, QR encoder, Reasoning Replay, Architectural Postcard PNG generator, Architecture Gallery, and Architect's Studio were designed and built during LaunchPad Hacks with AI coding assistance.
 
 ## 60-Second Demo Script
-1. **0:00–0:08**: Open Title Sanctuary (`https://bic1210.github.io/nonogram-makefun-submission/`), click **Experience in 60 Seconds**.
+1. **0:00–0:08**: Open Title Sanctuary (`https://ink-and-grid.vercel.app/`), click **Experience in 60 Seconds**.
 2. **0:08–0:20**: Inspect Row 3 in **Logic Lens → Advanced (DFA + DP)**, step through the Minimal DFA (`q0..q5`), and watch `F ∩ B` prove the remaining cells.
 3. **0:20–0:35**: Advance to Chapter II's **2D-to-3D Architectural City**, rotate/zoom, and click the glowing beacon towers.
 4. **0:35–0:50**: Advance to **QR Reveal** and open `archive.html` (`374`) to unseal the Architect's Final Letter.
