@@ -1,0 +1,15 @@
+{
+  "name": "ink-and-grid-devvit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/sync-client.mjs",
+    "login": "npx devvit login",
+    "upload": "npm run build && npx devvit upload",
+    "playtest": "npm run build && npx devvit playtest"
+  },
+  "dependencies": {
+    "@devvit/web": "^0.12.0"
+  }
+}

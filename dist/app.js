@@ -345,6 +345,51 @@ function checkAndHandleCompletion() {
     updateSolvedPill();
     savePuzzleProgress();
     updateCompletionUI();
+    reportDevvitCompletion();
+  }
+}
+
+function isDevvitHost() {
+  return (
+    window.location.hostname.endsWith('.devvit.net') ||
+    window.location.search.includes('devvit=1')
+  );
+}
+
+async function fetchDevvitInit() {
+  if (!isDevvitHost()) return;
+  try {
+    const res = await fetch(`/api/init?date=${encodeURIComponent(state.dailyDateKey)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.ok && typeof data.totalSolves === 'number') {
+      els.editionLabel.textContent = `Daily Print · ${state.dailyDateKey} · ${data.totalSolves} Reddit solves`;
+    }
+  } catch {
+    // Ignore outside Devvit runtime
+  }
+}
+
+async function reportDevvitCompletion() {
+  if (!isDevvitHost() || !state.puzzle) return;
+  try {
+    const res = await fetch('/api/complete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        dateKey: state.dailyDateKey,
+        puzzleId: state.puzzle.id,
+        elapsedSec: state.elapsedSec,
+        solvedBySolver: state.solvedBySolver,
+      }),
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.ok && typeof data.totalSolves === 'number') {
+      els.editionLabel.textContent = `Daily Print · ${state.dailyDateKey} · ${data.totalSolves} Reddit solves`;
+    }
+  } catch {
+    // Ignore outside Devvit runtime
   }
 }
 
@@ -744,6 +789,7 @@ function boot() {
   const params = new URLSearchParams(window.location.search);
   const requested = params.get('puzzle') ? getPuzzleById(params.get('puzzle')) : null;
   loadPuzzle(requested || daily.puzzle, !requested || requested.id === daily.puzzle.id);
+  fetchDevvitInit();
 }
 
 boot();
